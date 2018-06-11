@@ -39,3 +39,7 @@ f"[{dist:.3f},{vel:.3f},{sonar:.3f},{steer_pwm},{throttle_pwm},{checksum:03d}]"
 ## Speed Control ##
 
 It is left up to the teams to implement their own speed control. The only logic in the Teensy is a state-machine that circumvents the "brake" feature of the car's ESC, so that when you command reverse, the car will actually start to go backward.
+
+## Breakout Board ##
+
+The breakout board the Teensy is plugged into is used to interface to the rest of the car.
