@@ -44,4 +44,4 @@ It is left up to the teams to implement their own speed control. The only logic 
 
 The breakout board the Teensy is plugged into is used to interface to the rest of the car.
 
-[[https://github.com/byu-magicc/kbhackathon.wiki.git/blob/master/img/teensy_pinout.png|alt=octocat]]
+[[https://github.com/byu-magicc/kbhackathon.wiki/blob/master/img/teensy_pinout.png|alt=teensy pinout]]
