@@ -45,3 +45,38 @@ It is left up to the teams to implement their own speed control. The only logic 
 The breakout board the Teensy is plugged into is used to interface to the rest of the car.
 
 [[/teensy_pinout.png|alt=teensy pinout]]
+
+
+
+## Suggested Hardware Changes ##
+
+* Enlarge 3D-printed platform, allowing more room for the jumpers and connections.
+* Also enlarge the footprint of the roll cage on the platform, allowing the camera to be more protected, as well as built in routing/storage for the camera USB cord, while maintaining ease of removal of the cord
+   * Make sure it is large enough for access to all ports on the Orbity
+* Use better suited screws or bolts for holding the platform to the roll cage
+* Raise the platform in an step command type shape, to make it easier to remove and attach the camera without having to remove the platform from the chassis, and hence avoiding changing the signal wire routing from platform to chassis
+   * maybe the camera could be mounted upside down? This would make it trivial to attach and detach without messing with anything else on the car.
+* Mount the receiver on the platform, moved up from the chassis
+   * This would enable less wires to be attached to both platform and chassis (only the opto-isolated servo and drive motor signals, as well as the encoder line)
+* Make a spot for the receiver antenna straw to be used on the platform
+* Thicken the posts from the chassis up to the platform, for better screw grip if we don't move to a bolt-nut fastener
+* Thicken the platform, except for in vicinity of the Wi-Fi antenna hole, where the current thickness is about perfect
+* All screws used to fasten plastic should have lower thread counts (or higher thread pitch, if using metric), or move to a bolt-nut fastener
+* Use metal fasteners and standoffs (as opposed to plastic standoffs)
+* Don't 3D-print the encoder gear, see if the correct size could be ordered online or manufactured on campus by a different method, allowing for higher precision on the co-axial-ness of the pitch circle and encoder axis.
+   * This would allow for better set-screw threads (the set-screw on kbcar2 is already stripped)
+* Some of the platform holes could be moved, and extra holes added, to make wire routing a little bit easier.
+* Add dedicated hole for Wi-Fi antenna
+* Swap location of Jetson and Teensy breakout board
+* Create a dedicated mount point for the Inertial Sense, allowing for UART connection to Jetson, and access to the reboot button on top
+   * Orbity Carrier has 2x UART, so one rx/tx set would be used for the Teensy, and one for the Inertial Sense
+* Separate the Jetson power system from the chassis power system by using opto-isolators for the pwm commands from the Teensy to the steering servo and drive motor
+   * This would place the override receiver, sonar, encoder, Inertial Sense, and Teensy on the 5V rail from the Orbity board.
+   * Two pwm signals from the Teensy to the chassis would need the isolators
+* 1500-2000 mAh 2S Li-Po for the chassis power system (or maybe 2000 mAh Ni-MH)
+   * these capacities could maybe be lowered if the course was moved in doors, and/or made shorter
+* 2200-3000 mAh 3S Li-Po for the Jetson
+
+
+## Software Suggestions ##
+* Change firmware such that if velocity from the encoder is measured at 0 m/s, override/kill any non-zero throttle command after a short delay (from anecdotal ESC and Motor burnouts, maybe have the delay be between 0.25-0.5 seconds. Need to balance this with startup delay on grassy terrain, for example)
